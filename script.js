@@ -39,12 +39,12 @@ function afficherQuestion() {
             let li = document.createElement("li");
             li.className = "bg-neutral-400 p-3 w-full flex items-center mb-3 rounded-xl";
             li.innerHTML = `
-              <label class="inline-flex items-center cursor-pointer w-full">
+              <label class="inline-flex items-center  gap-5 cursor-pointer w-full">
                     <input type="radio" name="q-${index}" class="sr-only peer" data-bon="${rep.correct}" data-q="${index}" data-r="${rIndex}">
                     <div class="btn w-11 h-6 bg-gray-300 rounded-full relative transition">
                         <div class="switch absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-all"></div>
                     </div>
-                    <span class="ml-3 text-md text-gray-100">${rep.texte}</span>
+                    <span class="  text-md text-gray-100">${rep.texte}</span>
                 </label>
             `;
             ul.appendChild(li);
@@ -77,7 +77,6 @@ radios.forEach(radio => {
                 btn.classList.add('bg-indigo-500'); // couleur pour sélection (modifie si tu veux)
                 sw.classList.remove('bg-white');
                 sw.classList.add('bg-green-500');
-                li.classList.add('bg-neutral-500');
                 sw.style.transform = 'translateX(20px)';
             } else {
                 // état non sélectionné : remettre à l'état initial
@@ -85,7 +84,6 @@ radios.forEach(radio => {
                 btn.classList.add('bg-gray-300');
                 sw.classList.remove('bg-green-500');
                 sw.classList.add('bg-white');
-                li.classList.remove('bg-neutral-500');
                 sw.style.transform = 'translateX(0)';
             }
         });
@@ -183,13 +181,14 @@ valider.addEventListener("click", () => {
         const inputsQ = app.querySelectorAll(`input[name="q-${index}"]`);
         inputsQ.forEach(inp => {
             const li = inp.closest('li');
-            
-           const sw = li.querySelector('.switch');
-           
+            const sw = li.querySelector('.switch');
+            const btn = li.querySelector('.btn');
             const isCorrect = inp.dataset.bon === 'true';
             if (isCorrect) {
                 li.classList.remove("bg-neutral-400");
                 li.classList.add("bg-green-600", "text-white");
+                btn.classList.remove('bg-indigo-500');
+                btn.classList.add('bg-white');
                 sw.style.transform = "translateX(20px)";
                 sw.classList.remove('bg-white');
                 sw.classList.add('bg-green-500');
@@ -201,9 +200,15 @@ valider.addEventListener("click", () => {
                 bonnes++;
             } else {
                 // Si mauvaise sélection, la marquer en rouge
-                const liSel = selected.closest('li');
+                 const liSel = selected.closest('li');
+                  const sw = liSel.querySelector('.switch');
+                  const btn = liSel.querySelector('.btn');
                 liSel.classList.remove("bg-neutral-400");
                 liSel.classList.add("bg-red-600", "text-white");
+                btn.classList.remove('bg-indigo-500');
+                btn.classList.add('bg-white');
+                sw.classList.remove('bg-green-500');
+                sw.classList.add('bg-red-600');
             }
         }
     });
