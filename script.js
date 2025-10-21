@@ -220,6 +220,13 @@ valider.addEventListener("click", () => {
     // Afficher le score (ex: "3 / 5")
     score.innerText = `${bonnes} / ${questions.length}`;
      showPopup(bonnes);
+
+     valider.textContent = "Refaire";
+        valider.addEventListener("click", () => {
+            location.reload();
+        });
+        
+     
 });
 
 
