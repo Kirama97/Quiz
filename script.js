@@ -220,12 +220,20 @@ valider.addEventListener("click", () => {
     // Afficher le score (ex: "3 / 5")
     score.innerText = `${bonnes} / ${questions.length}`;
      showPopup(bonnes);
+      valider.classList.remove("bg-green-600");
+      valider.classList.remove("text-black");
+      valider.classList.remove("hover:bg-green-600");
+      valider.classList.remove("hover:bg-indigo-800");
+      valider.classList.add("text-white");
+      valider.classList.add("bg-indigo-800");
 
      valider.textContent = "Refaire";
         valider.addEventListener("click", () => {
+           
             location.reload();
+            
         });
-        
+
      
 });
 
