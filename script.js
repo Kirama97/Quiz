@@ -106,8 +106,75 @@ radios.forEach(radio => {
 }
 
 
+// valider.addEventListener("click", () => {
+//     const questions = data;
+//     let bonnes = 0;
+
+//     questions.forEach((q, index) => {
+//         const selected = app.querySelector(`input[name="q-${index}"]:checked`);
+//         // Marquer toutes les bonnes réponses pour la question
+//         const inputsQ = app.querySelectorAll(`input[name="q-${index}"]`);
+//         inputsQ.forEach(inp => {
+//             const li = inp.closest('li');
+//             const sw = li.querySelector('.switch');
+//             const btn = li.querySelector('.btn');
+//             const isCorrect = inp.dataset.bon === 'true';
+//             if (isCorrect) {
+//                 li.classList.remove("bg-neutral-400");
+//                 li.classList.add("bg-green-600", "text-white");
+//                 sw.style.transform = "translateX(20px)";
+//                 sw.classList.remove('bg-white');
+//                 sw.classList.add('bg-green-500');
+//             }
+//         });
+
+//         if (selected) {
+//             if (selected.dataset.bon === 'true') {
+//                 bonnes++;
+//             } else {
+//                 // Si mauvaise sélection, la marquer en rouge
+//                 const liSel = selected.closest('li');
+//                 liSel.classList.remove("bg-neutral-400");
+//                 liSel.classList.add("bg-red-600", "text-white");
+//             }
+//         }
+//     });
+
+//     // Désactiver les inputs après validation (déplacé ici)
+//     const allRadios = app.querySelectorAll('input[type="radio"]');
+//     allRadios.forEach(r => r.disabled = true);
+
+//     // Afficher le score (ex: "3 / 5")
+//     score.innerText = `${bonnes} / ${questions.length}`;
+//     showPopup(bonnes);
+// });
+// .
+
+
+
+
 valider.addEventListener("click", () => {
     const questions = data;
+
+    // Vérifier que chaque question a une réponse sélectionnée
+    const answered = app.querySelectorAll('input[type="radio"]:checked').length;
+    if (answered < questions.length) {
+        alert(`Veuillez répondre à toutes les questions (${answered} / ${questions.length})`);
+
+        // Faire défiler jusqu'à la première question non répondue
+        for (let i = 0; i < questions.length; i++) {
+            const firstInput = app.querySelector(`input[name="q-${i}"]`);
+            const selected = app.querySelector(`input[name="q-${i}"]:checked`);
+            if (firstInput && !selected) {
+                // trouver le conteneur de la question et défiler vers lui
+                const questionBox = firstInput.closest('div.text-neutral-00') || firstInput.closest('div');
+                if (questionBox) questionBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                break;
+            }
+        }
+        return;
+    }
+
     let bonnes = 0;
 
     questions.forEach((q, index) => {
@@ -116,8 +183,9 @@ valider.addEventListener("click", () => {
         const inputsQ = app.querySelectorAll(`input[name="q-${index}"]`);
         inputsQ.forEach(inp => {
             const li = inp.closest('li');
-            const sw = li.querySelector('.switch');
-            const btn = li.querySelector('.btn');
+            
+           const sw = li.querySelector('.switch');
+           
             const isCorrect = inp.dataset.bon === 'true';
             if (isCorrect) {
                 li.classList.remove("bg-neutral-400");
@@ -140,75 +208,14 @@ valider.addEventListener("click", () => {
         }
     });
 
-    // Désactiver les inputs après validation (déplacé ici)
+    // Désactiver les inputs après validation
     const allRadios = app.querySelectorAll('input[type="radio"]');
     allRadios.forEach(r => r.disabled = true);
 
     // Afficher le score (ex: "3 / 5")
     score.innerText = `${bonnes} / ${questions.length}`;
-    showPopup(bonnes);
+     showPopup(bonnes);
 });
-// .
-
-
-
-
-// valider.addEventListener("click", () => {
-//     const questions = data;
-
-//     // Vérifier que chaque question a une réponse sélectionnée
-//     const answered = app.querySelectorAll('input[type="radio"]:checked').length;
-//     if (answered < questions.length) {
-//         alert(`Veuillez répondre à toutes les questions (${answered} / ${questions.length})`);
-
-//         // Faire défiler jusqu'à la première question non répondue
-//         for (let i = 0; i < questions.length; i++) {
-//             const firstInput = app.querySelector(`input[name="q-${i}"]`);
-//             const selected = app.querySelector(`input[name="q-${i}"]:checked`);
-//             if (firstInput && !selected) {
-//                 // trouver le conteneur de la question et défiler vers lui
-//                 const questionBox = firstInput.closest('div.text-neutral-00') || firstInput.closest('div');
-//                 if (questionBox) questionBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-//                 break;
-//             }
-//         }
-//         return;
-//     }
-
-//     let bonnes = 0;
-
-//     questions.forEach((q, index) => {
-//         const selected = app.querySelector(`input[name="q-${index}"]:checked`);
-//         // Marquer toutes les bonnes réponses pour la question
-//         const inputsQ = app.querySelectorAll(`input[name="q-${index}"]`);
-//         inputsQ.forEach(inp => {
-//             const li = inp.closest('li');
-//             const isCorrect = inp.dataset.bon === 'true';
-//             if (isCorrect) {
-//                 li.classList.remove("bg-neutral-400");
-//                 li.classList.add("bg-green-600", "text-white");
-//             }
-//         });
-
-//         if (selected) {
-//             if (selected.dataset.bon === 'true') {
-//                 bonnes++;
-//             } else {
-//                 // Si mauvaise sélection, la marquer en rouge
-//                 const liSel = selected.closest('li');
-//                 liSel.classList.remove("bg-neutral-400");
-//                 liSel.classList.add("bg-red-600", "text-white");
-//             }
-//         }
-//     });
-
-//     // Désactiver les inputs après validation
-//     const allRadios = app.querySelectorAll('input[type="radio"]');
-//     allRadios.forEach(r => r.disabled = true);
-
-//     // Afficher le score (ex: "3 / 5")
-//     score.innerText = `${bonnes} / ${questions.length}`;
-// });
 
 
 
